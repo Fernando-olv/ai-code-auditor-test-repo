@@ -1,0 +1,55 @@
+def add(a, b):
+    return a + b
+
+
+def subtract(a, b):
+    return a - b
+
+
+def multiply(a, b):
+    return a * b
+
+
+def divide(a, b):
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
+    return a / b
+
+
+def main():
+    print("Simple Python Calculator")
+    print("Available operations: +, -, *, /")
+
+    while True:
+        expression = input("Enter expression (or q to quit): ").strip()
+        if expression.lower() in {"q", "quit", "exit"}:
+            print("Goodbye!")
+            break
+
+        try:
+            parts = expression.split()
+            if len(parts) != 3:
+                raise ValueError("Please enter a valid expression like '2 + 3'")
+
+            x = float(parts[0])
+            op = parts[1]
+            y = float(parts[2])
+
+            if op == "+":
+                result = add(x, y)
+            elif op == "-":
+                result = subtract(x, y)
+            elif op == "*":
+                result = multiply(x, y)
+            elif op == "/":
+                result = divide(x, y)
+            else:
+                raise ValueError(f"Unknown operator: {op}")
+
+            print("Result:", result)
+        except Exception as exc:
+            print("Error:", exc)
+
+
+if __name__ == "__main__":
+    main()
