@@ -19,7 +19,7 @@ def divide(a, b):
 def main():
     print("Simple Python Calculator")
     print("Available operations: +, -, *, /")
-
+    # Work in a loop to allow multiple calculations until the user decides to quit
     while True:
         expression = input("Enter expression (or q to quit): ").strip()
         if expression.lower() in {"q", "quit", "exit"}:
