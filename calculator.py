@@ -15,7 +15,7 @@ def divide(a, b):
         raise ValueError("Cannot divide by zero")
     return a / b
 
-
+# This is a simple command-line calculator that supports basic arithmetic operations.
 def main():
     print("Simple Python Calculator")
     print("Available operations: +, -, *, /")
